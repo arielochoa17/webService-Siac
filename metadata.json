@@ -1,0 +1,5 @@
+{
+  "name": "SSIAC Integración SOAP Console",
+  "description": "Consola de administración y tester para el WebService de integración contable .asmx",
+  "requestFramePermissions": []
+}
