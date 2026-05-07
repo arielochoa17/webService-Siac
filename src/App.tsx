@@ -96,29 +96,31 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-zinc-300 font-sans selection:bg-emerald-500/30">
-      {/* Header */}
-      <header className="border-b border-zinc-800/50 bg-black/50 backdrop-blur-xl sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center shadow-lg shadow-emerald-500/20">
+    <div className="app-shell relative min-h-screen overflow-hidden bg-[#05070a] text-zinc-300 font-sans selection:bg-emerald-500/30">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(16,185,129,0.16),_transparent_24%),radial-gradient(circle_at_bottom_right,_rgba(59,130,246,0.12),_transparent_28%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-[#0f172a] to-transparent" />
+
+      <header className="app-header relative border-b border-zinc-800/50 bg-black/40 backdrop-blur-xl sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <div className="w-11 h-11 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-xl shadow-emerald-500/20">
               <Activity className="text-black w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-white font-semibold tracking-tight">SSIAC .NET Integrator</h1>
-              <p className="text-[10px] text-zinc-500 uppercase tracking-widest font-mono">SOAP WebService Console v1.0</p>
+              <h1 className="text-2xl font-semibold tracking-tight text-white">SSIAC .NET Integrator</h1>
+              <p className="text-sm text-zinc-400">Interfaz de prueba SOAP + monitor de base de datos</p>
             </div>
           </div>
-          <nav className="flex gap-1 bg-zinc-900/50 p-1 rounded-xl border border-zinc-800">
+          <nav className="flex gap-2 bg-zinc-900/60 p-1.5 rounded-3xl border border-zinc-800 shadow-sm shadow-black/20">
             <button 
               onClick={() => setActiveTab('tester')}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${activeTab === 'tester' ? 'bg-zinc-800 text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
+              className={`px-5 py-2 rounded-2xl text-sm font-medium transition ${activeTab === 'tester' ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/20' : 'text-zinc-400 hover:text-white'}`}
             >
               SOAP Tester
             </button>
             <button 
               onClick={() => setActiveTab('monitor')}
-              className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${activeTab === 'monitor' ? 'bg-zinc-800 text-white shadow-sm' : 'text-zinc-500 hover:text-zinc-300'}`}
+              className={`px-5 py-2 rounded-2xl text-sm font-medium transition ${activeTab === 'monitor' ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/20' : 'text-zinc-400 hover:text-white'}`}
             >
               DB Monitor
             </button>
@@ -126,7 +128,12 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-8">
+      <main className="app-main relative max-w-7xl mx-auto px-6 py-10">
+        <div className="app-card mb-8 rounded-3xl border border-zinc-800/80 bg-zinc-950/70 p-6 shadow-2xl shadow-black/30 backdrop-blur-sm">
+          <h2 className="text-lg font-semibold text-white">Prueba tu WebService SOAP</h2>
+          <p className="mt-2 text-sm leading-6 text-zinc-400 max-w-3xl">Usa esta interfaz para enviar el request SOAP a tu servicio y revisar la respuesta. Selecciona el modo JSON o XML y presiona el botón para invocar el endpoint.</p>
+        </div>
+
         <AnimatePresence mode="wait">
           {activeTab === 'tester' ? (
             <motion.div 
@@ -138,22 +145,22 @@ export default function App() {
             >
               {/* Request Panel */}
               <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex gap-2">
+                <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+                  <div className="flex flex-wrap gap-2">
                     <button 
                       onClick={() => setPayloadMode('json')}
-                      className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${payloadMode === 'json' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'text-zinc-500 hover:text-zinc-300'}`}
+                      className={`px-4 py-2 rounded-2xl text-sm font-medium transition ${payloadMode === 'json' ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/20' : 'bg-zinc-900/70 text-zinc-300 hover:bg-zinc-800'}`}
                     >
                       JSON Mode
                     </button>
                     <button 
                       onClick={() => setPayloadMode('xml')}
-                      className={`px-3 py-1 rounded-md text-xs font-medium transition-colors ${payloadMode === 'xml' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' : 'text-zinc-500 hover:text-zinc-300'}`}
+                      className={`px-4 py-2 rounded-2xl text-sm font-medium transition ${payloadMode === 'xml' ? 'bg-sky-500 text-black shadow-lg shadow-sky-500/20' : 'bg-zinc-900/70 text-zinc-300 hover:bg-zinc-800'}`}
                     >
                       Raw XML Mode
                     </button>
                   </div>
-                  <span className="text-[10px] font-mono text-zinc-600 bg-zinc-900 px-2 py-1 rounded border border-zinc-800">
+                  <span className="text-[11px] font-mono text-zinc-500 bg-zinc-900/70 px-3 py-2 rounded-2xl border border-zinc-800">
                     POST /WCFSSIAC/req_integracion.asmx
                   </span>
                 </div>
@@ -161,17 +168,17 @@ export default function App() {
                   <textarea 
                     value={payloadMode === 'json' ? jsonPayload : xmlPayload}
                     onChange={(e) => payloadMode === 'json' ? setJsonPayload(e.target.value) : setXmlPayload(e.target.value)}
-                    placeholder={payloadMode === 'json' ? "Paste your JSON here..." : "Paste your full SOAP Envelope or SoapUI Project XML here..."}
-                    className="w-full h-[500px] bg-zinc-900/50 border border-zinc-800 rounded-2xl p-6 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all resize-none"
+                    placeholder={payloadMode === 'json' ? "Pega tu JSON aquí..." : "Pega tu SOAP Envelope o SoapUI Project XML aquí..."}
+                    className="w-full min-h-[480px] bg-zinc-900/70 border border-zinc-800 rounded-[2rem] p-6 font-mono text-sm text-zinc-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500/50 transition-all resize-none"
                     spellCheck={false}
                   />
                   <button 
                     onClick={sendSoapRequest}
                     disabled={loading}
-                    className="absolute bottom-6 right-6 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black font-bold px-6 py-3 rounded-xl flex items-center gap-2 shadow-xl shadow-emerald-500/20 transition-all active:scale-95"
+                    className="absolute bottom-6 right-6 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black font-semibold px-6 py-3 rounded-3xl flex items-center gap-2 shadow-2xl shadow-emerald-500/20 transition-all active:scale-[0.98]"
                   >
                     {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                    Invoke TransferInfo
+                    Invocar TransferInfo
                   </button>
                 </div>
               </div>
@@ -233,7 +240,7 @@ export default function App() {
                   </button>
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
+                  <table className="app-table w-full text-left text-sm">
                     <thead className="bg-black/30 text-zinc-500 uppercase text-[10px] tracking-widest">
                       <tr>
                         <th className="px-6 py-4 font-medium">ID</th>
@@ -270,7 +277,7 @@ export default function App() {
       </main>
 
       {/* Footer Info */}
-      <footer className="fixed bottom-0 w-full border-t border-zinc-800/50 bg-black/50 backdrop-blur-md py-2 px-6">
+      <footer className="app-footer fixed bottom-0 w-full border-t border-zinc-800/50 bg-black/50 backdrop-blur-md py-2 px-6">
         <div className="max-w-7xl mx-auto flex justify-between items-center text-[10px] text-zinc-600 font-mono">
           <p>ENDPOINT: http://localhost:3000/WCFSSIAC/req_integracion.asmx</p>
           <p>DB: integracion.db (SQLite3)</p>

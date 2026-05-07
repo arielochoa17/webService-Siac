@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx server.ts",
+    "dev": "npx tsc server.ts --module Node16 --target ES2022 --moduleResolution node16 --outDir .tmp --skipLibCheck true && node .tmp/server.js",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",

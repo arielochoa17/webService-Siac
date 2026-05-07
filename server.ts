@@ -1,5 +1,7 @@
 import express from "express";
 import { createServer as createViteServer } from "vite";
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
 import Database from "better-sqlite3";
 import path from "path";
 import bodyParser from "body-parser";
@@ -224,6 +226,9 @@ async function startServer() {
 
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
+      configFile: false,
+      root: process.cwd(),
+      plugins: [react(), tailwindcss()],
       server: { middlewareMode: true },
       appType: "spa",
     });
